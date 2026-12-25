@@ -132,7 +132,7 @@ textarea,.field input{width:100%;border:2px solid #9fb0a9;border-radius:9px;padd
         <path id="stem" d="M290 388C286 330 294 260 290 172" fill="none" stroke="#4c9a4f" stroke-width="8" stroke-linecap="round"/>
         <g id="leaves"></g>
         <!-- щёлочь -->
-        <g id="alkali"><path d="M382 424h62l-8 30h-46z" fill="#dff0fa" stroke="#5f7f90" stroke-width="2"/><path id="alkFill" style="transition:fill 1s" d="M386 436h54l-5 17h-44z" fill="#f3f8fb"/><text class="lbl" x="413" y="415" id="alkT">щёлочь</text></g>
+        <g id="alkali"><path d="M382 424h62l-8 30h-46z" fill="#9fcbdc" fill-opacity=".3" stroke="#5f7f90" stroke-width="2"/><path id="alkFill" style="transition:fill 1s,fill-opacity 1s" d="M385 432h56l-6 21h-44z" fill="#ffffff"/><text class="lbl" x="413" y="415" id="alkT">щёлочь</text></g>
         <g id="parts"></g>
         <!-- колпак -->
         <path d="M112 455V240C112 60 468 60 468 240V455" fill="#ffffff" fill-opacity=".1" stroke="#7fa3ae" stroke-width="4"/><path d="M134 400V250C136 200 160 165 190 145" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="6" stroke-linecap="round"/><rect x="100" y="452" width="380" height="9" rx="4" fill="#7fa3ae"/>
@@ -193,7 +193,7 @@ textarea,.field input{width:100%;border:2px solid #9fb0a9;border-radius:9px;padd
       <p class="score" id="score" role="status"></p>
     </form>
   </section>
-  <p class="note" style="margin-top:16px">Модель упрощена. Перед каждым опытом растение держали в темноте, чтобы в листьях не осталось старого крахмала. Перед пробой лист обесцветили в горячем спирте. В щёлочь добавлен индикатор фенолфталеин: свежая щёлочь малиновая и поглощает углекислый газ, а насыщенная им обесцвечивается и больше его не поглощает.</p>
+  <p class="note" style="margin-top:16px">Модель упрощена. Перед каждым опытом растение держали в темноте, чтобы в листьях не осталось старого крахмала. Перед пробой лист обесцветили в горячем спирте. В чашке раствор щёлочи, известковая вода. Свежая она прозрачная и поглощает углекислый газ. Когда газа много, она мутнеет, становится белой и больше его не удерживает.</p>
 </div>
 
 <script>
@@ -250,7 +250,7 @@ function draw(){
   $("beam").style.opacity = c.light ? 1 : 0;
   $("bulb").setAttribute("fill", c.light ? "#ffe25a" : "#77827e");
   $("soil").setAttribute("fill", c.water ? "#4a3324" : "#c7a985");
-  $("alkFill").setAttribute("fill", c.co2 ? "#f3f8fb" : "#d81b7a");
+  $("alkFill").setAttribute("fill", c.co2 ? "#ffffff" : "#8cc9e0"); $("alkFill").setAttribute("fill-opacity", c.co2 ? 1 : .35);
   $("alkT").style.fill = c.light ? "" : "#eef4ff";
   $("stem").setAttribute("stroke", c.chl ? "#4c9a4f" : "#d9dfb4");
   leafEls.forEach((g, i) => {
@@ -260,7 +260,7 @@ function draw(){
   });
   plast.forEach(e => e.setAttribute("fill", c.chl ? "#3f9f50" : "#f1efd6"));
   $("s-light").textContent = c.light ? "Лампа включена" : "Растение в темноте";
-  $("s-co2").textContent = c.co2 ? "Есть в воздухе. Щёлочь насыщена, бесцветная" : "Поглощён свежей щёлочью, она малиновая";
+  $("s-co2").textContent = c.co2 ? "Есть в воздухе, щёлочь от него побелела" : "Поглощён свежей щёлочью, она прозрачная";
   $("s-water").textContent = c.water ? "Почва влажная" : "Растение не поливали";
   $("s-chl").textContent = c.chl ? "Листья зелёные" : "Листья белые, хлорофилла нет";
 }
