@@ -88,6 +88,9 @@ textarea,.field input{width:100%;border:2px solid #9fb0a9;border-radius:9px;padd
 
 /* сцена */
 .leaf{transition:transform 1s}
+#splint{transform:translateX(110px);transition:transform .9s,opacity .4s}
+#splint.in{transform:none}
+#flame{transition-delay:.8s}
 .leaf path,.dishleaf{transition:fill 1s}
 .beam{transition:opacity .6s}
 .fade{transition:opacity .8s}
@@ -120,7 +123,7 @@ textarea,.field input{width:100%;border:2px solid #9fb0a9;border-radius:9px;padd
 
   <section class="lab">
     <div class="scene" id="scene">
-      <svg viewBox="0 0 800 540" role="img" aria-labelledby="svgT"><title id="svgT">Растение под стеклянным колпаком, увеличенная клетка листа, чашка для пробы с йодом и сосуд с лучинкой</title>
+      <svg viewBox="0 0 800 540" role="img" aria-labelledby="svgT"><title id="svgT">Растение под стеклянным колпаком, увеличенная клетка листа, чашка для пробы с йодом</title>
         <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a8" stop-opacity=".9"/><stop offset="1" stop-color="#fff2a8" stop-opacity=".15"/></linearGradient>
         <clipPath id="cc"><circle cx="655" cy="150" r="100"/></clipPath></defs>
         <polygon class="beam" id="beam" points="236,62 344,62 480,455 100,455" fill="url(#g)"/>
@@ -134,20 +137,20 @@ textarea,.field input{width:100%;border:2px solid #9fb0a9;border-radius:9px;padd
         <!-- щёлочь -->
         <g id="alkali"><path d="M382 424h62l-8 30h-46z" fill="#9fcbdc" fill-opacity=".3" stroke="#5f7f90" stroke-width="2"/><path id="alkFill" style="transition:fill 1s,fill-opacity 1s" d="M385 432h56l-6 21h-44z" fill="#ffffff"/><text class="lbl" x="413" y="415" id="alkT">щёлочь</text></g>
         <g id="parts"></g>
+        <!-- лучинка входит под колпак через боковое отверстие -->
+        <g id="splint" opacity="0"><path d="M556 303L419 279" stroke="#b98a50" stroke-width="7" stroke-linecap="round"/><g transform="translate(415 278) scale(1.25) translate(-723 -411)"><circle id="ember" cx="723" cy="411" r="6" fill="#ff6a1f"/><path id="flame" class="fade" opacity="0" d="M723 424C698 412 712 388 722 362C734 386 750 408 723 424Z" fill="#ffab1f" stroke="#ff6a1f" stroke-width="3"/></g><text class="lbl wall" x="528" y="330">лучинка</text></g>
         <!-- колпак -->
         <path d="M112 455V240C112 60 468 60 468 240V455" fill="#ffffff" fill-opacity=".1" stroke="#7fa3ae" stroke-width="4"/><path d="M134 400V250C136 200 160 165 190 145" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="6" stroke-linecap="round"/><rect x="100" y="452" width="380" height="9" rx="4" fill="#7fa3ae"/>
+        <path d="M468 274H492M468 306H492" stroke="#7fa3ae" stroke-width="4" stroke-linecap="round"/><rect id="cork" class="fade" x="478" y="276" width="22" height="28" rx="4" fill="#b98a50"/>
         <!-- клетка -->
         <circle cx="655" cy="150" r="104" fill="#40504c"/><g clip-path="url(#cc)"><rect x="550" y="45" width="210" height="210" fill="#eef7dc"/><g id="chl"></g></g>
         <text class="lbl wall" x="655" y="278">Клетка листа под микроскопом</text>
         <!-- проба с йодом -->
+        <g transform="translate(80 0)">
         <ellipse cx="575" cy="438" rx="78" ry="26" fill="#f7fbfd" stroke="#7fa3ae" stroke-width="3"/>
         <g transform="translate(523 441) scale(1.03 .5)"><path class="dishleaf" id="dishleaf" opacity="0" d="M0 0C20-34 70-38 100 0C70 30 20 28 0 0Z" fill="#efe6b8"/></g>
         <g id="dropper" class="fade" opacity="0"><path d="M570 330h10v46l-5 12l-5-12z" fill="#c98a3a"/><rect x="566" y="306" width="18" height="28" rx="7" fill="#7a3524"/><circle cx="575" cy="402" r="5" fill="#a3560f"/></g>
-        <text class="lbl" x="575" y="500">Проба с йодом</text>
-        <!-- лучинка -->
-        <path d="M692 350V452Q692 464 704 464H740Q752 464 752 452V350" fill="#fff" fill-opacity=".45" stroke="#7fa3ae" stroke-width="3"/>
-        <g id="splint" class="fade" opacity="0"><path d="M752 300L724 408" stroke="#b98a50" stroke-width="7" stroke-linecap="round"/><circle id="ember" cx="723" cy="411" r="6" fill="#ff6a1f"/><path id="flame" class="fade" opacity="0" d="M723 424C698 412 712 388 722 362C734 386 750 408 723 424Z" fill="#ffab1f" stroke="#ff6a1f" stroke-width="3"/></g>
-        <text class="lbl" x="722" y="500">Лучинка</text>
+        <text class="lbl" x="575" y="500">Проба с йодом</text></g>
         <text class="lbl wall" id="clock" x="60" y="40" style="text-anchor:start"></text>
       </svg>
     </div>
@@ -165,7 +168,7 @@ textarea,.field input{width:100%;border:2px solid #9fb0a9;border-radius:9px;padd
       <button class="btn" id="run" disabled>Запустить опыт</button>
       <div class="tests">
         <button class="btn iodine" id="tI" disabled>Капнуть йод на лист</button>
-        <button class="btn iodine" id="tO" disabled>Внести тлеющую лучинку</button>
+        <button class="btn iodine" id="tO" disabled>Внести лучинку под колпак</button>
       </div>
       <p class="say" id="say" aria-live="polite"></p>
     </div>
@@ -269,7 +272,7 @@ function reset(){
   clearTimeout(timer); phase = "idle"; did = {};
   grains.forEach(g => { g.setAttribute("opacity", 0); g.setAttribute("fill", "#fff8df"); });
   $("dishleaf").setAttribute("opacity", 0); $("dishleaf").setAttribute("fill", "#efe6b8");
-  $("dropper").setAttribute("opacity", 0); $("splint").setAttribute("opacity", 0); $("flame").setAttribute("opacity", 0);
+  $("dropper").setAttribute("opacity", 0); $("splint").setAttribute("opacity", 0); $("splint").classList.remove("in"); $("cork").setAttribute("opacity", 1); $("flame").setAttribute("opacity", 0);
   $("clock").textContent = "";
   document.querySelectorAll("[name=p]").forEach(r => r.checked = false);
   $("say").textContent = "Выбери условия, сделай прогноз и запусти опыт.";
@@ -305,7 +308,7 @@ function tick(now){
     if (p.k === "co2") {
       if (!c.co2) o = 0;
       if (go) { const sx = 290 + side*155, sy = 200 + p.i*22; x = sx + (tx - sx)*t; y = sy + (ty - sy)*t; }
-      else { x = 290 + side*(140 + 14*Math.sin(t*6.28 + p.i)); y = 190 + p.i*22 + 10*Math.cos(t*6.28); o = c.co2 ? .9 : 0; }
+      else { x = 290 + side*(140 + 14*Math.sin(t*6.28 + p.i)); y = 190 + p.i*22 + 10*Math.cos(t*6.28); o = c.co2 && !(did.o && (p.i === 2 || p.i === 4)) ? .9 : 0; }
     } else if (p.k === "h2o") { x = 290; y = 380 - 200*t; if (!run || !c.water) o = 0; }
     else { x = tx + side*22*Math.sin(t*5); y = ty - 20 - (ty - 125)*t; if (!go) o = 0; }
     p.g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`); p.g.setAttribute("opacity", o.toFixed(2));
@@ -336,8 +339,8 @@ $("tI").onclick = () => {
 };
 $("tO").onclick = () => {
   did.o = true; const ok = works(cond());
-  $("splint").setAttribute("opacity", 1); $("flame").setAttribute("opacity", ok ? 1 : 0);
-  result(ok ? "Лучинка ярко вспыхнула: кислорода стало больше." : "Лучинка не вспыхнула: кислород не выделялся.");
+  $("splint").setAttribute("opacity", 1); $("splint").classList.add("in"); $("cork").setAttribute("opacity", 0); $("flame").setAttribute("opacity", ok ? 1 : 0);
+  result(ok ? "Лучинка под колпаком ярко вспыхнула: кислорода стало больше." : "Лучинка под колпаком не вспыхнула: кислород не выделялся.");
 };
 function result(text){
   text = did.text = did.text ? did.text + " " + text : text;
